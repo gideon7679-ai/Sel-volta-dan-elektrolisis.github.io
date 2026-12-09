@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektrokimia Interaktif: Sel Volta dan Elektrolisis</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Elektrokimia Interaktif</h1>
+<p class="sub">Dua materi, masing-masing dengan percobaan virtual dan penjelasannya. Pilih percobaan, ubah variabelnya, lalu baca hasilnya.</p>
+
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-v" aria-selected="true" aria-controls="volta">Sel Volta</button>
+  <button role="tab" id="tab-e" aria-selected="false" aria-controls="elek">Elektrolisis</button>
+</div>
+
+<!-- ===== SEL VOLTA ===== -->
+<section id="volta" role="tabpanel" aria-labelledby="tab-v">
+  <div class="card">
+    <h2>Konsep sel Volta</h2>
+    <p>Sel Volta (sel galvani) mengubah energi kimia menjadi energi listrik. Reaksi redoks berjalan <b>spontan</b>, dan elektron mengalir lewat kabel luar.</p>
+    <ul>
+      <li><b>Anoda (kutub −)</b>: tempat oksidasi. Logam dengan E° lebih kecil.</li>
+      <li><b>Katoda (kutub +)</b>: tempat reduksi. Logam dengan E° lebih besar.</li>
+      <li><b>Jembatan garam</b>: mengalirkan ion agar muatan kedua larutan tetap netral.</li>
+      <li>E°sel = E°katoda − E°anoda. Pada konsentrasi bukan 1 M berlaku persamaan Nernst: E = E° − (0,0592 / n) log Q.</li>
+    </ul>
+  </div>
+
+  <h2>Percobaan</h2>
+  <div class="exps" id="vexp"></div>
+  <div class="card info" id="vinfo"></div>
+
+  <h2>Simulator</h2>
+  <div class="grid">
+    <div class="card">
+      <label for="m1">Setengah sel kiri</label><select id="m1"></select>
+      <label for="c1">Konsentrasi ion: <b id="c1v"></b> M</label>
+      <input id="c1" type="range" min="-3" max="1" step="0.1" value="0">
+      <label for="m2">Setengah sel kanan</label><select id="m2"></select>
+      <label for="c2">Konsentrasi ion: <b id="c2v"></b> M</label>
+      <input id="c2" type="range" min="-3" max="1" step="0.1" value="0">
+      <p><button id="sw" aria-pressed="true">Saklar: tertutup</button></p>
+    </div>
+    <div class="card">
+      <div class="row"><span>Potensial sel (E)</span><span id="state"></span></div>
+      <div class="big" id="E">0.00 V</div>
+      <p class="mut">E° = <b id="E0"></b> V (kondisi standar, 1 M)</p>
+      <div id="out"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+  <svg viewBox="0 0 720 340" role="img" aria-label="Diagram sel Volta: dua gelas kimia, jembatan garam, kabel, dan voltmeter">
+    <rect x="60" y="150" width="200" height="160" rx="8" fill="none" stroke="var(--mut)" stroke-width="3"/>
+    <rect x="460" y="150" width="200" height="160" rx="8" fill="none" stroke="var(--mut)" stroke-width="3"/>
+    <rect x="63" y="190" width="194" height="117" fill="#6fb6d6" opacity=".35"/>
+    <rect x="463" y="190" width="194" height="117" fill="#6fb6d6" opacity=".35"/>
+    <rect id="el1" x="140" y="90" width="26" height="190" fill="#888"/>
+    <rect id="el2" x="540" y="90" width="26" height="190" fill="#888"/>
+    <path d="M110 190 V130 H610 V190" fill="none" stroke="var(--mut)" stroke-width="16" stroke-linecap="round" opacity=".5"/>
+    <text x="360" y="136" text-anchor="middle" fill="var(--ink)" font-size="13">jembatan garam</text>
+    <path class="wire" d="M153 90 V40 H300 M420 40 H553 V90"/>
+    <circle cx="360" cy="40" r="38" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+    <text id="vm" x="360" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">0.00 V</text>
+    <g id="eg"></g>
+    <text id="l1" x="160" y="332" text-anchor="middle" fill="var(--ink)" font-size="14"></text>
+    <text id="l2" x="560" y="332" text-anchor="middle" fill="var(--ink)" font-size="14"></text>
+    <text id="t1" x="153" y="82" text-anchor="middle" font-weight="700" font-size="15"></text>
+    <text id="t2" x="553" y="82" text-anchor="middle" font-weight="700" font-size="15"></text>
+  </svg></div>
+</section>
+
+<!-- ===== ELEKTROLISIS ===== -->
+<section id="elek" role="tabpanel" aria-labelledby="tab-e" hidden>
+  <div class="card">
+    <h2>Konsep elektrolisis</h2>
+    <p>Elektrolisis mengubah energi listrik menjadi energi kimia. Arus dari sumber luar memaksa reaksi redoks yang <b>tidak spontan</b> berjalan.</p>
+    <ul>
+      <li><b>Katoda (kutub −)</b>: reduksi. Ion logam dari golongan IA, IIA, Al, atau Mn dalam larutan tidak tereduksi, air yang tereduksi (H₂ dan OH⁻). Cu²⁺ dan Ag⁺ mengendap sebagai logam.</li>
+      <li><b>Anoda (kutub +)</b>: oksidasi. Elektroda aktif (Cu, Ni) larut. Elektroda inert (C, Pt): Cl⁻ dan I⁻ menjadi halogen, sedangkan SO₄²⁻ dan NO₃⁻ tidak teroksidasi sehingga air menjadi O₂ dan H⁺.</li>
+      <li><b>Hukum Faraday</b>: m = (Ar / n) × (I × t / 96500), dengan n = elektron per atom. Untuk gas, mol zat = mol elektron / elektron per molekul.</li>
+    </ul>
+  </div>
+
+  <h2>Percobaan</h2>
+  <div class="exps" id="eexp"></div>
+  <div class="card info" id="einfo"></div>
+
+  <h2>Simulator</h2>
+  <div class="grid">
+    <div class="card">
+      <label for="ely">Elektrolit</label><select id="ely"></select>
+      <label for="anode">Elektroda anoda (katoda: karbon)</label>
+      <select id="anode"><option value="C">Karbon (inert)</option><option value="Cu">Tembaga (aktif)</option><option value="Ni">Nikel (aktif)</option></select>
+      <label for="cur">Kuat arus: <b id="curv"></b> A</label>
+      <input id="cur" type="range" min="0.5" max="5" step="0.5" value="2">
+      <label for="tim">Waktu: <b id="timv"></b> menit</label>
+      <input id="tim" type="range" min="1" max="60" step="1" value="20">
+    </div>
+    <div class="card">
+      <div class="row"><span>Muatan listrik</span><b id="q"></b></div>
+      <div id="eout"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+  <svg viewBox="0 0 720 320" role="img" aria-label="Diagram elektrolisis: baterai, dua elektroda dalam larutan, gelembung gas">
+    <rect x="150" y="140" width="420" height="150" rx="8" fill="none" stroke="var(--mut)" stroke-width="3"/>
+    <rect id="solE" x="153" y="180" width="414" height="107" fill="#cfe3ee" opacity=".55"/>
+    <rect id="depK" x="257" y="180" width="30" height="90" fill="none" stroke="none"/>
+    <rect id="elk" x="260" y="80" width="24" height="190" fill="#3b3b3b" opacity=".92"/>
+    <rect id="ela" x="436" y="80" width="24" height="190" fill="#3b3b3b"/>
+    <path class="wire" d="M272 80 V40 H300 M420 40 H448 V80"/>
+    <rect x="300" y="22" width="120" height="36" rx="4" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+    <text x="316" y="46" font-size="20" font-weight="700" fill="var(--an)">−</text>
+    <text x="404" y="46" font-size="20" font-weight="700" fill="var(--ka)" text-anchor="end">+</text>
+    <text x="360" y="45" text-anchor="middle" font-size="13" fill="var(--ink)">sumber DC</text>
+    <g id="bk"></g><g id="ba"></g>
+    <text x="272" y="72" text-anchor="middle" font-weight="700" font-size="14" fill="var(--an)">katoda −</text>
+    <text x="448" y="72" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ka)">anoda +</text>
+    <text id="lk" x="272" y="312" text-anchor="middle" font-size="14" fill="var(--ink)"></text>
+    <text id="la" x="448" y="312" text-anchor="middle" font-size="14" fill="var(--ink)"></text>
+  </svg></div>
+</section>
+
+<div class="card" style="margin-top:24px">
+  <h2>Sel Volta dan elektrolisis</h2>
+  <div class="scroll"><table>
+    <tr><th></th><th>Sel Volta</th><th>Elektrolisis</th></tr>
+    <tr><td>Energi</td><td>kimia → listrik</td><td>listrik → kimia</td></tr>
+    <tr><td>Reaksi</td><td>spontan (E° &gt; 0)</td><td>tidak spontan (dipaksa arus)</td></tr>
+    <tr><td>Anoda</td><td>kutub −, oksidasi</td><td>kutub +, oksidasi</td></tr>
+    <tr><td>Katoda</td><td>kutub +, reduksi</td><td>kutub −, reduksi</td></tr>
+    <tr><td>Contoh</td><td>baterai, aki</td><td>penyepuhan, pemurnian logam</td></tr>
+  </table></div>
+</div>
+<p class="sub" style="margin-top:16px">Model pendidikan pada 25 °C dan 1 atm (1 mol gas = 22,4 L). Hambatan dalam, overpotensial, dan reaksi samping diabaikan.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
